@@ -10,10 +10,21 @@ const installGuide = "https://github.com/agentcapsule/agent-capsule/blob/main/IN
 const methods = ["terminal", "windows", "agent"] as const;
 type Method = typeof methods[number];
 
-// The browser can only suggest a terminal. WSL and remote shells need a manual choice.
+// The two locales are separate pages. Keep manual choices in this tab only.
+const methodKey = "capsule-landing-install-method";
 const subscribe = () => () => {};
-const detectMethod = () => /Windows NT/i.test(navigator.userAgent) ? "windows" : "terminal";
 const serverMethod = () => "terminal" as const;
+
+function initialMethod(): Method {
+  try {
+    const saved = sessionStorage.getItem(methodKey);
+    const choice = methods.find(method => method === saved);
+    if (choice) return choice;
+  } catch {
+    // Storage may be disabled.
+  }
+  return /Windows NT/i.test(navigator.userAgent) ? "windows" : "terminal";
+}
 
 const messages = {
   "zh-CN": {
@@ -116,10 +127,19 @@ function InstallCommand({ method, locale }: { method: Method; locale: Locale }) 
 
 export function HeroInstall({ locale }: { locale: Locale }) {
   const copy = messages[locale];
-  const suggested = useSyncExternalStore<Method>(subscribe, detectMethod, serverMethod);
+  const suggested = useSyncExternalStore<Method>(subscribe, initialMethod, serverMethod);
   const [selected, setSelected] = useState<Method>();
   const method = selected ?? suggested;
   const labels = { terminal: "macOS / Linux / WSL2", windows: "Windows", agent: copy.agent };
+
+  function selectMethod(option: Method) {
+    setSelected(option);
+    try {
+      sessionStorage.setItem(methodKey, option);
+    } catch {
+      // The selection still works on the current page.
+    }
+  }
 
   return (
     <section id="install" className={styles.install} aria-label={copy.section}>
@@ -131,7 +151,7 @@ export function HeroInstall({ locale }: { locale: Locale }) {
             key={option}
             id={`install-${option}`}
             aria-pressed={method === option}
-            onClick={() => setSelected(option)}
+            onClick={() => selectMethod(option)}
           >
             {labels[option]}
           </button>
