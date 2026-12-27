@@ -72,12 +72,14 @@ export function HeroInstall({ locale }: { locale: Locale }) {
           className={styles.copyCommand}
           type="button"
           aria-label={copy.copyCommand}
+          aria-describedby="install-platform"
           title={copied ? copy.copied : copy.copyCommand}
           onClick={copyCommand}
         >
           <CopyIcon copied={copied} />
         </button>
       </div>
+      <p id="install-platform" className={styles.feedback}>macOS / Linux / WSL2</p>
       {status === "failed" && <p className={styles.feedback} role="status">{copy.manualCopy}</p>}
       <span className={styles.status} role="status">{copied && copy.copied}</span>
     </section>
