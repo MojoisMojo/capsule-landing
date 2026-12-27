@@ -34,13 +34,8 @@ const messages = {
     agent: "让 Agent 安装",
     prompt: `请按 ${installGuide} 帮我安装 Agent Capsule。如果已经装过，先检查更新，等我确认再升级。完成后告诉我哪些客户端可以用，第一步怎么试。`,
     hints: {
-      terminal: "需要 Node.js 22+ 和 npm。",
-      windows: (
-        <>
-          Node.js 22.13+ · 在 PowerShell 中逐行运行<br />
-          支持历史检索，迁移会话请用 WSL2。
-        </>
-      ),
+      terminal: null,
+      windows: "在 PowerShell 中逐行运行，启用历史检索。迁移会话请用 WSL2。",
       agent: "复制这段话，发给你的 Agent。",
     },
     copied: "已复制",
@@ -53,13 +48,8 @@ const messages = {
     agent: "Ask your agent",
     prompt: `Follow ${installGuide} to install Agent Capsule. If it’s already installed, check for updates and ask before upgrading. Tell me which clients are ready and what to try first.`,
     hints: {
-      terminal: "Requires Node.js 22+ and npm.",
-      windows: (
-        <>
-          Node.js 22.13+ · Run each line in PowerShell<br />
-          Chat history only. Use WSL2 for transfers.
-        </>
-      ),
+      terminal: null,
+      windows: "Run each line in PowerShell to set up chat history. Use WSL2 for transfers.",
       agent: "Copy this prompt and send it to your agent.",
     },
     copied: "Copied",
