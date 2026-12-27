@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import styles from "./hero-install.module.css";
 
-const command = "npm install -g agent-capsule";
+const command = "npm install -g agent-capsule@latest && cap setup && cap doctor";
 
 const messages = {
   "zh-CN": {
