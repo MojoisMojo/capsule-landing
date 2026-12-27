@@ -33,8 +33,11 @@ const messages = {
     copyPrompt: "复制安装提示词",
     agent: "让 Agent 安装",
     prompt: `请按 ${installGuide} 帮我安装 Agent Capsule。如果已经装过，先检查更新，等我确认再升级。完成后告诉我哪些客户端可以用，第一步怎么试。`,
-    windowsHint: "请在 PowerShell 中逐行运行。原生 Windows 支持历史检索，迁移请用 WSL2。",
-    agentHint: "复制这段话，发给你的 Agent。",
+    hints: {
+      terminal: "需要 Node.js 22+ 和 npm。",
+      windows: "需要 Node.js 22.13+ 和 npm，请在 PowerShell 中逐行运行。原生 Windows 支持历史检索，迁移请用 WSL2。",
+      agent: "复制这段话，发给你的 Agent。",
+    },
     copied: "已复制",
     manualCopy: "请手动复制选中的文字。",
   },
@@ -44,8 +47,11 @@ const messages = {
     copyPrompt: "Copy installation prompt",
     agent: "Ask your agent",
     prompt: `Follow ${installGuide} to install Agent Capsule. If it’s already installed, check for updates and ask before upgrading. Tell me which clients are ready and what to try first.`,
-    windowsHint: "Run one line at a time in PowerShell. Native Windows supports chat history. Use WSL2 for transfers.",
-    agentHint: "Copy this prompt and send it to your agent.",
+    hints: {
+      terminal: "Requires Node.js 22+ and npm.",
+      windows: "Requires Node.js 22.13+ and npm. Run each line in PowerShell. Native Windows supports chat history. Use WSL2 for transfers.",
+      agent: "Copy this prompt and send it to your agent.",
+    },
     copied: "Copied",
     manualCopy: "Copy the selected text manually.",
   },
@@ -158,8 +164,7 @@ export function HeroInstall({ locale }: { locale: Locale }) {
         ))}
       </div>
       <p className={styles.feedback} aria-live="polite">
-        {method === "windows" && copy.windowsHint}
-        {method === "agent" && copy.agentHint}
+        {copy.hints[method]}
       </p>
     </section>
   );
