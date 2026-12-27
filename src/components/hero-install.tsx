@@ -1,22 +1,42 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import styles from "./hero-install.module.css";
 
-const command = "npm install -g agent-capsule@latest && cap setup && cap doctor";
+const terminal = "npm install -g agent-capsule@latest && cap setup && cap doctor";
+const windows = "npm.cmd install -g agent-capsule@latest\ncap.cmd setup --skills";
+const installGuide = "https://github.com/agentcapsule/agent-capsule/blob/main/INSTALL.md";
+
+const methods = ["terminal", "windows", "agent"] as const;
+type Method = typeof methods[number];
+
+// The browser can only suggest a terminal. WSL and remote shells need a manual choice.
+const subscribe = () => () => {};
+const detectMethod = () => /Windows NT/i.test(navigator.userAgent) ? "windows" : "terminal";
+const serverMethod = () => "terminal" as const;
 
 const messages = {
   "zh-CN": {
     section: "安装 Agent Capsule",
     copyCommand: "复制安装命令",
+    copyPrompt: "复制安装提示词",
+    agent: "让 Agent 安装",
+    prompt: `请按 ${installGuide} 帮我安装 Agent Capsule。如果已经装过，先检查更新，等我确认再升级。完成后告诉我哪些客户端可以用，第一步怎么试。`,
+    windowsHint: "请在 PowerShell 中逐行运行。原生 Windows 支持历史检索，迁移请用 WSL2。",
+    agentHint: "复制这段话，发给你的 Agent。",
     copied: "已复制",
-    manualCopy: "请手动选中并复制命令",
+    manualCopy: "请手动复制选中的文字。",
   },
   en: {
     section: "Install Agent Capsule",
     copyCommand: "Copy install command",
+    copyPrompt: "Copy installation prompt",
+    agent: "Ask your agent",
+    prompt: `Follow ${installGuide} to install Agent Capsule. If it’s already installed, check for updates and ask before upgrading. Tell me which clients are ready and what to try first.`,
+    windowsHint: "Run one line at a time in PowerShell. Native Windows supports chat history. Use WSL2 for transfers.",
+    agentHint: "Copy this prompt and send it to your agent.",
     copied: "Copied",
-    manualCopy: "Select the text to copy it manually.",
+    manualCopy: "Copy the selected text manually.",
   },
 };
 
@@ -37,24 +57,31 @@ function CopyIcon({ copied }: { copied: boolean }) {
   );
 }
 
-export function HeroInstall({ locale }: { locale: Locale }) {
+function InstallCommand({ method, locale }: { method: Method; locale: Locale }) {
   const copy = messages[locale];
+  const command = { terminal, windows, agent: copy.prompt }[method];
+  const label = method === "agent" ? copy.copyPrompt : copy.copyCommand;
   const commandRef = useRef<HTMLElement>(null);
+  const resetTimer = useRef<number | undefined>(undefined);
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const copied = status === "copied";
 
-  async function copyCommand() {
-    setStatus("idle");
+  useEffect(() => () => window.clearTimeout(resetTimer.current), []);
 
+  async function copyCommand() {
     try {
       await navigator.clipboard.writeText(command);
+      if (!commandRef.current) return;
+      window.clearTimeout(resetTimer.current);
       setStatus("copied");
+      resetTimer.current = window.setTimeout(() => setStatus("idle"), 2000);
     } catch {
-      setStatus("failed");
       const element = commandRef.current;
+      if (!element) return;
+      window.clearTimeout(resetTimer.current);
+      setStatus("failed");
       const selection = window.getSelection();
-
-      if (element && selection) {
+      if (selection) {
         const range = document.createRange();
         range.selectNodeContents(element);
         selection.removeAllRanges();
@@ -64,24 +91,56 @@ export function HeroInstall({ locale }: { locale: Locale }) {
   }
 
   return (
-    <section id="install" className={styles.install} aria-label={copy.section}>
+    <>
       <div className={styles.command}>
-        <span className={styles.shell} aria-hidden="true">$</span>
+        {method !== "agent" && (
+          <span className={styles.shell} aria-hidden="true">{method === "windows" ? ">" : "$"}</span>
+        )}
         <code ref={commandRef}>{command}</code>
         <button
           className={styles.copyCommand}
           type="button"
-          aria-label={copy.copyCommand}
-          aria-describedby="install-platform"
-          title={copied ? copy.copied : copy.copyCommand}
+          aria-label={label}
+          aria-describedby={`install-${method}`}
+          title={copied ? copy.copied : label}
           onClick={copyCommand}
         >
           <CopyIcon copied={copied} />
         </button>
+        <span className={styles.status} role="status">{copied && copy.copied}</span>
       </div>
-      <p id="install-platform" className={styles.feedback}>macOS / Linux / WSL2</p>
       {status === "failed" && <p className={styles.feedback} role="status">{copy.manualCopy}</p>}
-      <span className={styles.status} role="status">{copied && copy.copied}</span>
+    </>
+  );
+}
+
+export function HeroInstall({ locale }: { locale: Locale }) {
+  const copy = messages[locale];
+  const suggested = useSyncExternalStore<Method>(subscribe, detectMethod, serverMethod);
+  const [selected, setSelected] = useState<Method>();
+  const method = selected ?? suggested;
+  const labels = { terminal: "macOS / Linux / WSL2", windows: "Windows", agent: copy.agent };
+
+  return (
+    <section id="install" className={styles.install} aria-label={copy.section}>
+      <InstallCommand key={method} locale={locale} method={method} />
+      <div className={styles.methods} role="group" aria-label={copy.section}>
+        {methods.map(option => (
+          <button
+            type="button"
+            key={option}
+            id={`install-${option}`}
+            aria-pressed={method === option}
+            onClick={() => setSelected(option)}
+          >
+            {labels[option]}
+          </button>
+        ))}
+      </div>
+      <p className={styles.feedback} aria-live="polite">
+        {method === "windows" && copy.windowsHint}
+        {method === "agent" && copy.agentHint}
+      </p>
     </section>
   );
 }

@@ -5,6 +5,7 @@
 }
 
 .command {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.7rem;
@@ -35,6 +36,7 @@
 .command code {
   flex: 1;
   font-family: inherit;
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
@@ -60,17 +62,44 @@
   color: var(--text);
 }
 
-.feedback {
+.methods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem clamp(0.5rem, 2.5vw, 1.25rem);
+  margin-top: 0.35rem;
+}
+
+.methods button {
+  min-height: 2.25rem;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: clamp(0.75rem, 2vw, 0.82rem);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.methods button:hover,
+.methods button[aria-pressed="true"] {
+  color: var(--text);
+}
+
+.methods button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.feedback:not(:empty) {
   margin: 0.55rem 0 0;
+  line-height: 1.55;
+  text-wrap: pretty;
   color: var(--muted);
   font-size: 0.78rem;
 }
 
 .status {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  right: 0;
+  bottom: calc(100% + 0.35rem);
+  color: var(--mint);
+  font: 0.78rem/1.25 var(--font-sans);
 }
