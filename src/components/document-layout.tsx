@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Fragment_Mono, Montserrat } from "next/font/google";
 import type { ReactNode } from "react";
+import { docsPath, homePath, type Locale } from "@/lib/site";
 import { themeStorageKey } from "@/lib/theme";
 import "@/app/globals.css";
 
@@ -27,28 +28,31 @@ const fragmentMono = Fragment_Mono({
 
 const siteMetadata = {
   "zh-CN": {
-    path: "/",
+    docs: "使用文档",
+    guide: "安装 Agent Capsule，跨客户端继续一次会话，或用离线样例体验恢复流程。",
     description: "将对话历史、工具调用与未提交改动打包为胶囊，在任意 Agent 间无缝延续。",
   },
   en: {
-    path: "/en/",
+    docs: "Documentation",
+    guide: "Install Agent Capsule, continue a conversation in another agent, or restore a sample session offline.",
     description:
       "Carry your conversation, tool history, and uncommitted changes to your next agent.",
   },
 };
 
-type Locale = keyof typeof siteMetadata;
-
-export function metadataFor(locale: Locale): Metadata {
+export function metadataFor(locale: Locale, page: "home" | "docs" = "home"): Metadata {
+  const path = page === "docs" ? docsPath : homePath;
+  const copy = siteMetadata[locale];
   return {
-    title: "Agent Capsule",
-    description: siteMetadata[locale].description,
+    metadataBase: new URL("https://agent-capsule.ai"),
+    title: page === "docs" ? `${copy.docs} · Agent Capsule` : "Agent Capsule",
+    description: page === "docs" ? copy.guide : copy.description,
     alternates: {
-      canonical: siteMetadata[locale].path,
+      canonical: path(locale),
       languages: {
-        "zh-CN": siteMetadata["zh-CN"].path,
-        en: siteMetadata.en.path,
-        "x-default": siteMetadata["zh-CN"].path,
+        "zh-CN": path("zh-CN"),
+        en: path("en"),
+        "x-default": path("zh-CN"),
       },
     },
     icons: { icon: { url: "/brand/capsule.svg", type: "image/svg+xml" } },

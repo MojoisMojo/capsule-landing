@@ -1,9 +1,10 @@
 import Image from "next/image";
+import { docsPath, developerDocs } from "@/lib/site";
 import styles from "./site-footer.module.css";
 
 const content = {
-  "zh-CN": { navigation: "页脚导航", docs: "开发文档" },
-  en: { navigation: "Footer navigation", docs: "Developer docs" },
+  "zh-CN": { navigation: "页脚导航", guide: "使用文档", docs: "开发文档" },
+  en: { navigation: "Footer navigation", guide: "Docs", docs: "Developer docs" },
 } as const;
 
 export function SiteFooter({
@@ -29,7 +30,8 @@ export function SiteFooter({
         </div>
 
         <nav className={styles.links} aria-label={copy.navigation}>
-          <a href={`${repositoryUrl}/tree/main/docs`} target="_blank" rel="noopener noreferrer">{copy.docs}</a>
+          <a href={docsPath(locale)} target="_blank" rel="noopener noreferrer">{copy.guide}</a>
+          <a href={developerDocs} target="_blank" rel="noopener noreferrer">{copy.docs}</a>
           <a href={repositoryUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
       </div>

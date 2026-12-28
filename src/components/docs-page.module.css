@@ -1,0 +1,348 @@
+/* Only the reading column needs an offset. The sticky controls stay in view. */
+:global(html):has(.page) {
+  scroll-padding-top: 0;
+}
+
+.page {
+  --link: color-mix(in srgb, var(--accent) 84%, var(--text));
+  --soft: color-mix(in srgb, var(--muted) 78%, var(--text));
+  --sticky-top: 7.5rem;
+  min-height: 100vh;
+  background: radial-gradient(ellipse 55% 26rem at 58% 0, color-mix(in srgb, var(--hero-atmo-primary) 36%, transparent), transparent);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr) 11rem;
+  gap: clamp(2rem, 4vw, 4rem);
+  width: min(100% - 3rem, var(--container-max));
+  margin-inline: auto;
+  padding-block: 3.5rem 6rem;
+  align-items: start;
+}
+
+.left,
+.right {
+  position: sticky;
+  top: var(--sticky-top);
+  max-height: calc(100dvh - var(--sticky-top) - 1.5rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.directory,
+.outline,
+.more,
+.home {
+  color: var(--soft);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.directory h2,
+.outline h2 {
+  color: var(--text);
+  font-weight: var(--weight-medium);
+  font-size: 0.84rem;
+  margin: 0 0 0.65rem;
+}
+
+.directory h2 {
+  padding-inline: 0.7rem;
+}
+
+.directory h2:not(:first-child) {
+  margin-top: 1.8rem;
+}
+
+.directory a,
+.more a,
+.outline a,
+.home {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.57rem 0.7rem;
+  border-radius: var(--radius-control);
+  transition: color 150ms ease, background 150ms ease;
+}
+
+.directory a span,
+.more a span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.directory a:hover,
+.more a:hover,
+.home:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.directory a[aria-current] {
+  background: var(--accent-wash);
+  color: var(--link);
+  font-weight: var(--weight-medium);
+}
+
+.home,
+.more {
+  margin-top: 1.35rem;
+  border-top: 1px solid var(--border-default);
+  padding-top: 1rem;
+  border-radius: 0;
+}
+
+.outline h2 {
+  padding-inline-start: 1rem;
+}
+
+.outline a {
+  justify-content: start;
+  border-inline-start: 1px solid var(--border-strong);
+  border-radius: 0;
+  padding: 0.43rem 0 0.43rem 1rem;
+  font-size: 0.82rem;
+}
+
+.outline a:hover,
+.outline a[aria-current] {
+  color: var(--link);
+  border-color: var(--link);
+}
+
+.left a:focus-visible,
+.right a:focus-visible {
+  outline-offset: -2px;
+}
+
+.article {
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 0.975rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.article,
+.article h2 {
+  scroll-margin-top: 7rem;
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--soft);
+}
+
+.crumb svg {
+  color: var(--link);
+}
+
+.crumb span {
+  color: var(--text-subtle);
+}
+
+.article h1,
+.article h2 {
+  font-family: var(--font-display);
+  color: var(--text);
+  font-weight: var(--weight-heading);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.article h1 {
+  margin: 0.9rem 0;
+  font-size: clamp(2rem, 3vw, 2.55rem);
+}
+
+.intro {
+  color: var(--soft);
+  font-size: 1.06rem;
+  line-height: 1.8;
+}
+
+.article h2 {
+  margin: 2.35rem 0 0.75rem;
+  font-size: 1.4rem;
+}
+
+.article h2 a::after {
+  content: "#";
+  margin-inline-start: 0.5em;
+  opacity: 0;
+  color: var(--link);
+  font-size: 0.8em;
+}
+
+.article h2 a:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+.article section > :not(h2) + * {
+  margin-top: 0.95rem;
+}
+
+.article p a,
+.article aside a,
+.pager a {
+  color: var(--link);
+}
+
+.article p a:hover,
+.article aside a:hover,
+.pager a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.article p code {
+  padding: 0.1em 0.34em;
+  border: 1px solid var(--border-default);
+  background: var(--surface-2);
+  border-radius: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  color: var(--text);
+}
+
+.article aside,
+.article blockquote {
+  text-wrap: pretty;
+  border-inline-start: 2px solid var(--accent);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  background: var(--accent-wash);
+  padding: 0.7rem 1rem;
+  font-size: 0.92rem;
+}
+
+.article blockquote {
+  border-color: var(--mint);
+  background: var(--mint-wash);
+}
+
+.pager {
+  display: flex;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.pager span {
+  display: block;
+  color: var(--soft);
+  font-size: 0.78rem;
+}
+
+.next {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.mobile {
+  display: none;
+}
+
+@media (width <= 1040px) {
+  .layout {
+    grid-template-columns: 10.5rem minmax(0, 1fr) 9rem;
+    gap: 1.5rem;
+  }
+}
+
+@media (width <= 880px) {
+  .layout {
+    display: block;
+    max-width: 44rem;
+    width: calc(100% - 2.5rem);
+    padding-block: 1.7rem 4rem;
+  }
+
+  .left,
+  .right,
+  .crumb {
+    display: none;
+  }
+
+  .mobile {
+    position: sticky;
+    z-index: 5;
+    top: 4.65rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 1.25rem;
+    border-bottom: 1px solid var(--border-default);
+    background: var(--page);
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .mobile button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.9rem;
+    cursor: pointer;
+    color: var(--link);
+  }
+
+  .article,
+  .article h2 {
+    scroll-margin-top: 8.5rem;
+  }
+
+  .panel {
+    margin: 0;
+    position: fixed;
+    inset: 8rem 1rem auto auto;
+    width: min(19rem, 100% - 2rem);
+    max-height: calc(100dvh - 9rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-card);
+    background: var(--surface-stage);
+    box-shadow: var(--shadow-elevated);
+    padding: 1rem;
+  }
+
+  .panel:first-of-type {
+    inset-inline: 1rem auto;
+  }
+
+  .panel::backdrop {
+    background: #0004;
+  }
+
+  .panel a {
+    min-height: 2.65rem;
+  }
+
+  .article h1 {
+    margin-top: 0;
+  }
+}
+
+@media (width <= 600px) {
+  .mobile {
+    top: 4.15rem;
+  }
+
+  .intro {
+    font-size: 1rem;
+  }
+}
+
+@media (width <= 430px) {
+  .mobile > span {
+    display: none;
+  }
+}
