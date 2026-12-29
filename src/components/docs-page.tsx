@@ -26,7 +26,7 @@ function ExternalLink({ href, title }: { href: string; title: string }) {
 }
 
 export function DocsPage({ locale }: { locale: Locale }) {
-  const { chapters, labels, resources } = guides[locale];
+  const { chapters, labels, resources, shortcuts } = guides[locale];
   const hash = useSyncExternalStore(subscribe, currentHash, () => "");
   const index = Math.max(0, chapters.findIndex(
     item => item.id === hash || item.sections.some(section => section.id === hash),
@@ -87,6 +87,9 @@ export function DocsPage({ locale }: { locale: Locale }) {
         <a key={id} href={`#${id}`} aria-current={id === chapter.id ? "page" : undefined}>{title}</a>
       ))}
       <h2>{labels.reference}</h2>
+      {shortcuts.map(({ id, shortcut }) => (
+        <a key={id} href={`#${id}`} aria-current={id === reading ? "location" : undefined}>{shortcut}</a>
+      ))}
       {resources.map(link => <ExternalLink key={link.href} {...link} />)}
     </nav>
   );

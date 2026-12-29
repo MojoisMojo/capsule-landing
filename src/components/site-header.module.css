@@ -118,12 +118,23 @@
   }
 
   .navigation {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
     min-height: 3.25rem;
     padding-inline: 0.75rem 0.4rem;
   }
 
-  .navLinks {
+  .navLinks a[href="#install"] {
+    display: none;
+  }
+
+  .navLinks a {
+    padding-inline: 0.5rem;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (width < 390px) {
+  .header:not(.docs) .brand span {
     display: none;
   }
 }

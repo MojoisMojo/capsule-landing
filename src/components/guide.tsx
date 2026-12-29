@@ -1,11 +1,10 @@
-import { installCommands, repositoryUrl, type Locale } from "@/lib/site";
+import { installCommands, repositoryUrl, sampleFile, sampleUrl, type Locale } from "@/lib/site";
 import { CommandBox } from "./command-box";
 
 const files = repositoryUrl + "/blob/main/";
 
 export function guideFor(locale: Locale) {
   const en = locale === "en";
-  const readme = files + (en ? "README.md" : "README.zh-CN.md");
   const labels = {
     menu: en ? "Menu" : "目录",
     manual: en ? "User guide" : "用户手册",
@@ -20,8 +19,6 @@ export function guideFor(locale: Locale) {
   };
 
   const resources = [
-    { title: en ? "Client setup" : "客户端配置", href: readme + (en ? "#usage-guide" : "#使用指南") },
-    { title: en ? "CLI reference" : "CLI 命令速查", href: readme + (en ? "#cli-quick-reference" : "#cli-核心命令速查") },
     { title: en ? "Tested transfers" : "迁移兼容性", href: files + "docs/MIGRATION-MATRIX.md" },
     { title: en ? "Sharing workflows" : "分享工作流", href: files + "docs/WORKFLOW-SHARING.md" },
     { title: en ? "Report an issue" : "反馈问题", href: repositoryUrl + "/issues" },
@@ -67,6 +64,7 @@ export function guideFor(locale: Locale) {
         {
           id: "handoff",
           title: en ? "Hand off a session" : "交接会话",
+          shortcut: en ? "Handoff example" : "交接示例",
           body: <>
             <p>{en
               ? "In the project directory, list recent sessions. Find a completed Codex conversation and note its number."
@@ -142,6 +140,7 @@ export function guideFor(locale: Locale) {
         {
           id: "clients",
           title: en ? "Connect a client" : "客户端配置",
+          shortcut: en ? "Client setup" : "客户端配置",
           body: <>
             <p>{en
               ? <>For Codex and Claude Code, open a new chat after setup. In Pi, restart or run <code>/reload</code>.</>
@@ -179,9 +178,9 @@ export function guideFor(locale: Locale) {
           title: en ? "Get the sample" : "下载样例",
           body: <>
             <p>{en
-              ? <>On macOS, Linux or WSL2, <a href="#terminal">install Capsule</a>. Open the sample on GitHub and click <strong>Download raw file</strong>. Open a terminal in the download folder.</>
-              : <>在 macOS、Linux 或 WSL2 中<a href="#terminal">安装 Capsule</a>。打开下面的 GitHub 文件页，点击 <strong>Download raw file</strong> 下载样例，在下载目录打开终端。</>}</p>
-            <p><a href={files + "docs/samples/systems-paper-reviewer.capsule"} target="_blank" rel="noopener noreferrer">systems-paper-reviewer.capsule ↗</a></p>
+              ? <>On macOS, Linux or WSL2, <a href="#terminal">install Capsule</a>. Download the sample, then open a terminal in the folder where you saved it.</>
+              : <>在 macOS、Linux 或 WSL2 中<a href="#terminal">安装 Capsule</a>。下载样例后，在保存文件的目录打开终端。</>}</p>
+            <p><a href={sampleUrl} download={sampleFile}>{en ? "Download" : "下载"} {sampleFile} ↓</a></p>
           </>,
         },
         {
@@ -189,7 +188,7 @@ export function guideFor(locale: Locale) {
           title: en ? "Inspect the capsule" : "检查胶囊",
           body: <>
             <p>{en ? "Check the source and turn count. Only restore files you trust." : "先核对来源和对话轮数。只恢复你信任的文件。"}</p>
-            {command("cap inspect ./systems-paper-reviewer.capsule")}
+            {command(`cap inspect ./${sampleFile}`)}
             <p>{en ? <>Look for <code>codex</code> and a turn count of <code>4</code>.</> : <>确认来源是 <code>codex</code>，对话共 <code>4</code> 轮。</>}</p>
           </>,
         },
@@ -200,7 +199,7 @@ export function guideFor(locale: Locale) {
             <p>{en
               ? <>Choose an unused folder name. The following command keeps the restored session outside your normal Codex profile.</>
               : <>确认当前目录中没有名为 <code>review-demo</code> 的文件夹。以下命令将会话单独存放，不写入日常使用的 Codex 配置目录。</>}</p>
-            {command("cap load ./systems-paper-reviewer.capsule --to codex --into ./review-demo --isolated-state")}
+            {command(`cap load ./${sampleFile} --to codex --into ./review-demo --isolated-state`)}
             <p>{en
               ? <>Open <code>review-demo/view.json</code> to read the conversation and <code>review-demo/workspace/AGENTS.md</code> to see the review instructions. No need to start Codex.</>
               : <>打开 <code>review-demo/view.json</code> 查看对话，打开 <code>review-demo/workspace/AGENTS.md</code> 查看审稿要求。无需启动 Codex。</>}</p>
@@ -210,5 +209,6 @@ export function guideFor(locale: Locale) {
       ],
     },
   ];
-  return { labels, resources, chapters };
+  const shortcuts = chapters.flatMap(chapter => chapter.sections).filter(section => section.shortcut);
+  return { labels, resources, chapters, shortcuts };
 }
