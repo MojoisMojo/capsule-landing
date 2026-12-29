@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import { developerDocs, docsPath, homePath, protocolDocs, repositoryUrl, type Locale } from "@/lib/site";
+import { keepHandoffPosition } from "./handoff-video";
 import { ThemeToggle } from "./theme-toggle";
 import styles from "./site-header.module.css";
 
@@ -66,6 +69,7 @@ export function SiteHeader({ locale, docs = false, anchor = "" }: {
             className={`${styles.navControl} ${styles.language}`}
             aria-label={copy.language.name}
             href={docs ? docsPath(copy.language.code) + anchor : homePath(copy.language.code)}
+            onClick={docs ? undefined : event => keepHandoffPosition(event.currentTarget)}
             hrefLang={copy.language.code}
             lang={copy.language.code}
           >

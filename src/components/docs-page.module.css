@@ -1,8 +1,3 @@
-/* Only the reading column needs an offset. The sticky controls stay in view. */
-:global(html):has(.page) {
-  scroll-padding-top: 0;
-}
-
 .page {
   --link: color-mix(in srgb, var(--accent) 84%, var(--text));
   --soft: color-mix(in srgb, var(--muted) 78%, var(--text));
