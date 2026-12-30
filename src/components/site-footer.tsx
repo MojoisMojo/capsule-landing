@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { docsPath, developerDocs } from "@/lib/site";
+import { developerDocs, userGuide } from "@/lib/site";
 import styles from "./site-footer.module.css";
 
 const content = {
@@ -30,7 +30,7 @@ export function SiteFooter({
         </div>
 
         <nav className={styles.links} aria-label={copy.navigation}>
-          <a href={docsPath(locale)} target="_blank" rel="noopener noreferrer">{copy.guide}</a>
+          <a href={userGuide(locale)} target="_blank" rel="noopener noreferrer">{copy.guide}</a>
           <a href={developerDocs} target="_blank" rel="noopener noreferrer">{copy.docs}</a>
           <a href={repositoryUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>

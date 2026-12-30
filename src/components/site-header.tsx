@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { developerDocs, docsPath, homePath, protocolDocs, repositoryUrl, type Locale } from "@/lib/site";
+import { homePath, repositoryUrl, type Locale } from "@/lib/site";
 import { keepHandoffPosition } from "./handoff-video";
 import { ThemeToggle } from "./theme-toggle";
 import styles from "./site-header.module.css";
@@ -10,10 +10,7 @@ const content = {
   "zh-CN": {
     home: "Agent Capsule 首页",
     navigation: "主导航",
-    docs: "使用文档",
-    manual: "用户手册",
-    developer: "开发文档",
-    protocol: "协议文档",
+    demo: "看演示",
     install: "安装",
     language: { code: "en", label: "EN", name: "English" },
     light: "切换到浅色主题",
@@ -22,10 +19,7 @@ const content = {
   en: {
     home: "Agent Capsule home",
     navigation: "Main navigation",
-    docs: "Docs",
-    manual: "User guide",
-    developer: "Developer docs",
-    protocol: "Specifications",
+    demo: "Demo",
     install: "Install",
     language: { code: "zh-CN", label: "中文", name: "简体中文" },
     light: "Switch to light theme",
@@ -33,15 +27,11 @@ const content = {
   },
 } as const;
 
-export function SiteHeader({ locale, docs = false, anchor = "" }: {
-  locale: Locale;
-  docs?: boolean;
-  anchor?: string;
-}) {
+export function SiteHeader({ locale }: { locale: Locale }) {
   const copy = content[locale];
 
   return (
-    <header className={docs ? `${styles.header} ${styles.docs}` : styles.header}>
+    <header className={styles.header}>
       <nav className={styles.navigation} aria-label={copy.navigation}>
         <a className={styles.brand} href={homePath(locale)} aria-label={copy.home}>
           <Image src="/brand/capsule.svg" alt="" width={29} height={29} unoptimized />
@@ -49,18 +39,8 @@ export function SiteHeader({ locale, docs = false, anchor = "" }: {
         </a>
 
         <div className={styles.navLinks}>
-          {docs ? (
-            <>
-              <a href="#quickstart" aria-current="page">{copy.manual}</a>
-              <a href={developerDocs} target="_blank" rel="noopener noreferrer">{copy.developer} <span aria-hidden="true">↗</span></a>
-              <a href={protocolDocs} target="_blank" rel="noopener noreferrer">{copy.protocol} <span aria-hidden="true">↗</span></a>
-            </>
-          ) : (
-            <>
-              <a href="#install">{copy.install}</a>
-              <a href={docsPath(locale)} target="_blank" rel="noopener noreferrer">{copy.docs}</a>
-            </>
-          )}
+          <a href="#install">{copy.install}</a>
+          <a href="#how-it-works">{copy.demo}</a>
         </div>
 
         <div className={styles.navActions}>
@@ -68,8 +48,8 @@ export function SiteHeader({ locale, docs = false, anchor = "" }: {
           <a
             className={`${styles.navControl} ${styles.language}`}
             aria-label={copy.language.name}
-            href={docs ? docsPath(copy.language.code) + anchor : homePath(copy.language.code)}
-            onClick={docs ? undefined : event => keepHandoffPosition(event.currentTarget)}
+            href={homePath(copy.language.code)}
+            onClick={event => keepHandoffPosition(event.currentTarget)}
             hrefLang={copy.language.code}
             lang={copy.language.code}
           >

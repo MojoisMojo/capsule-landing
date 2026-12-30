@@ -1,4 +1,4 @@
-import { docsPath, repositoryUrl } from "@/lib/site";
+import { repositoryUrl, userGuide } from "@/lib/site";
 import { FeatureStories } from "./feature-stories";
 import { HandoffFlow } from "./handoff-flow";
 import { HeroInstall } from "./hero-install";
@@ -40,7 +40,7 @@ export default function LandingPage({ locale }: { locale: keyof typeof content }
               <p className={styles.description}>{copy.description}</p>
               <HeroInstall locale={locale} />
               <nav className={styles.resources} aria-label={copy.resources}>
-                <a href={docsPath(locale)} target="_blank" rel="noopener noreferrer">
+                <a href={userGuide(locale)} target="_blank" rel="noopener noreferrer">
                   {copy.guide} <span aria-hidden="true">↗</span>
                 </a>
                 <a href={`${repositoryUrl}/blob/main/docs/assets/readme/wechat-group.png`} target="_blank" rel="noopener noreferrer">

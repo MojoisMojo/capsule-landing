@@ -87,30 +87,6 @@
   color: var(--text);
 }
 
-.navLinks a[aria-current] {
-  color: color-mix(in srgb, var(--accent) 80%, var(--text));
-  background: var(--accent-wash);
-}
-
-.docs::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 -1rem -1rem;
-  background: linear-gradient(var(--page) 0%, var(--page) 68%, transparent);
-  pointer-events: none;
-  content: "";
-}
-
-@media (width <= 880px) {
-  .docs .navigation {
-    grid-template-columns: 1fr auto;
-  }
-
-  .docs .navLinks {
-    display: none;
-  }
-}
-
 @media (width <= 600px) {
   .header {
     width: calc(100% - 2rem);
@@ -134,7 +110,7 @@
 }
 
 @media (width < 390px) {
-  .header:not(.docs) .brand span {
+  .brand span {
     display: none;
   }
 }
