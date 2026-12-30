@@ -28,7 +28,7 @@ const fragmentMono = Fragment_Mono({
 
 const siteMetadata = {
   "zh-CN": {
-    description: "将对话历史、工具调用与未提交改动打包为胶囊，在任意 Agent 间无缝延续。",
+    description: "将对话、工具调用和未提交的改动打包成胶囊，换个 Agent 接着做。",
   },
   en: {
     description:

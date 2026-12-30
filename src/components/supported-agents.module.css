@@ -1,0 +1,100 @@
+.support {
+  width: min(100%, 64rem);
+  margin-top: clamp(2.75rem, 6.5vh, 5rem);
+  text-align: center;
+}
+
+.support h2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: var(--weight-medium);
+}
+
+.support h2::before,
+.support h2::after {
+  content: "";
+  width: clamp(3rem, 9vw, 8rem);
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.agents {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 1.5rem;
+  margin-top: 2rem;
+  color: var(--text-secondary);
+  font-size: clamp(0.75rem, 1.1vw, 0.9rem);
+  font-weight: var(--weight-medium);
+  line-height: 1.35;
+}
+
+.agents li {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-wrap: balance;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: clamp(3.75rem, 6.5vw, 5.75rem);
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, var(--surface-1), var(--surface-3)), var(--surface-stage);
+  border: 1px solid var(--border-strong);
+  border-radius: 25%;
+  box-shadow: 0 8px 20px #0001;
+  rotate: -7deg;
+}
+
+.agents li:nth-child(even) .mark {
+  rotate: 6deg;
+}
+
+.agents li:nth-child(3n) .mark {
+  rotate: -3deg;
+}
+
+.mark img {
+  width: 56%;
+  height: 56%;
+  object-fit: contain;
+}
+
+.mark[data-agent="pi"] img {
+  width: 46%;
+  height: 46%;
+  filter: var(--pi-icon-filter);
+}
+
+.mark[data-agent="pi-roam"] img {
+  width: 43%;
+  height: 43%;
+}
+
+:global([data-theme="dark"]) .mark[data-agent="t3-code"] img {
+  filter: invert(1);
+}
+
+@media (width <= 760px) {
+  .agents {
+    margin-top: 1.5rem;
+  }
+
+  .agents li {
+    flex: 0 0 25%;
+    gap: 0.7rem;
+  }
+
+  .mark {
+    width: clamp(3rem, 14vw, 4rem);
+  }
+}

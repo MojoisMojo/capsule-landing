@@ -5,6 +5,7 @@ import { HeroInstall } from "./hero-install";
 import styles from "./landing-page.module.css";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
+import { SupportedAgents } from "./supported-agents";
 
 const content = {
   "zh-CN": {
@@ -12,7 +13,7 @@ const content = {
     guide: "使用指南",
     community: "微信交流群",
     title: ["Agent Capsule", "上下文，随身带走"],
-    description: "将对话历史、工具调用与未提交改动打包为胶囊，在任意 Agent 间无缝延续。",
+    description: "将对话、工具调用和未提交的改动打包成胶囊，换个 Agent 接着做。",
   },
   en: {
     resources: "Help and community",
@@ -48,6 +49,7 @@ export default function LandingPage({ locale }: { locale: keyof typeof content }
                 </a>
               </nav>
             </div>
+            <SupportedAgents locale={locale} />
           </div>
         </section>
         <HandoffFlow locale={locale} />
