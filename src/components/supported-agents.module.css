@@ -35,10 +35,6 @@
   text-wrap: balance;
 }
 
-.agents li + li {
-  border-inline-start: 1px solid var(--border-subtle);
-}
-
 .mark {
   display: grid;
   place-items: center;
@@ -83,10 +79,6 @@
     flex-basis: 25%;
     gap: 0.55rem;
     padding-block: 1rem;
-  }
-
-  .agents li:nth-child(4n + 1) {
-    border-inline-start: 0;
   }
 
   .agents li:nth-child(n + 5) {
