@@ -2,10 +2,10 @@
 
 import { CommandBox } from "./command-box";
 import { useState, useSyncExternalStore } from "react";
-import { installCommands, repositoryUrl } from "@/lib/site";
+import { installCommands } from "@/lib/site";
 import styles from "./hero-install.module.css";
 
-const installGuide = repositoryUrl + "/blob/main/INSTALL.md";
+const installGuide = "https://raw.githubusercontent.com/agentcapsule/agent-capsule/dev/INSTALL.md";
 
 const methods = ["terminal", "windows", "agent"] as const;
 type Method = typeof methods[number];
@@ -32,7 +32,7 @@ const messages = {
     copyCommand: "复制安装命令",
     copyPrompt: "复制安装提示词",
     agent: "让 Agent 安装",
-    prompt: `请按 ${installGuide} 帮我安装 Agent Capsule。如果已经装过，先检查更新，等我确认再升级。完成后告诉我哪些客户端可以用，第一步怎么试。`,
+    prompt: `请按指南安装或更新 Agent Capsule 最新的正式版。\n${installGuide}`,
     agentHint: "复制这段话，发给你的 Agent。",
   },
   en: {
@@ -40,7 +40,7 @@ const messages = {
     copyCommand: "Copy install command",
     copyPrompt: "Copy installation prompt",
     agent: "Ask your agent",
-    prompt: `Follow ${installGuide} to install Agent Capsule. If it’s already installed, check for updates and ask before upgrading. Tell me which clients are ready and what to try first.`,
+    prompt: `Follow this guide to install or update to the latest stable release of Agent Capsule.\n${installGuide}`,
     agentHint: "Copy this prompt and send it to your agent.",
   },
 };
