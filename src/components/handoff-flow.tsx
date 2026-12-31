@@ -3,11 +3,11 @@ import styles from "./handoff-flow.module.css";
 const messages = {
   "zh-CN": {
     title: "跨 Agent 无缝交接",
-    description: "在 Codex 里改到一半的项目，换到 DeepSeek Harness 接着做。之前的对话、工具调用和未提交的改动都在。",
+    description: "从任意支持的 Agent 导出会话，在另一个 Agent 中完整还原对话、工具调用与工作区改动。",
   },
   en: {
     title: "Hand off to your next agent",
-    description: "Start in Codex and pick up the same project in DeepSeek Harness with your conversation, tool history and uncommitted changes intact.",
+    description: "Export a session from any supported agent and carry the conversation, tool history, and project edits to your next compatible client.",
   },
 } as const;
 
