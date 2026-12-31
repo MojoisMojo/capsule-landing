@@ -13,7 +13,7 @@ const content = {
   "zh-CN": {
     home: "Agent Capsule 首页",
     navigation: "主导航",
-    demo: "看演示",
+    docs: "文档",
     install: "安装",
     title: ["Agent Capsule", "上下文，随身带走"],
     description: "将对话历史、工具调用与未提交改动打包为胶囊，在任意 Agent 间无缝延续。",
@@ -24,7 +24,7 @@ const content = {
   en: {
     home: "Agent Capsule home",
     navigation: "Main navigation",
-    demo: "Demo",
+    docs: "Docs",
     install: "Install",
     title: ["Agent Capsule", "Switch agents, keep context."],
     description: "Carry your conversation, tool history, and uncommitted changes to your next agent.",
@@ -48,7 +48,7 @@ export default function LandingPage({ locale }: { locale: keyof typeof content }
 
           <div className={styles.navLinks}>
             <a href="#install">{copy.install}</a>
-            <a href="#how-it-works">{copy.demo}</a>
+            <a href={`${repositoryUrl}/tree/main/docs`}>{copy.docs}</a>
           </div>
 
           <div className={styles.navActions}>
