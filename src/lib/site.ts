@@ -10,5 +10,5 @@ export const homePath = (locale: Locale) => locale === "en" ? "/en/" : "/";
 
 export const installCommands = {
   terminal: "npm install -g agent-capsule@latest && cap setup && cap doctor",
-  windows: "npm.cmd install -g agent-capsule@latest\ncap.cmd setup --skills",
+  windows: "npm.cmd install -g agent-capsule@latest\ncap.cmd setup",
 };

@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { FeatureStories } from "./feature-stories";
 import { repositoryUrl, userGuide } from "@/lib/site";
+import { DocumentationLinks } from "./documentation-links";
+import { FeatureStories } from "./feature-stories";
 import { HandoffFlow } from "./handoff-flow";
 import { HeroInstall } from "./hero-install";
 import styles from "./landing-page.module.css";
@@ -14,7 +15,6 @@ const content = {
     community: "微信交流群",
     home: "Agent Capsule 首页",
     navigation: "主导航",
-    docs: "文档",
     install: "安装",
     title: ["Agent Capsule", "上下文，随身带走"],
     description: "将对话、工具调用和未提交的改动打包成胶囊，换个 Agent 接着做。",
@@ -28,7 +28,6 @@ const content = {
     community: "WeChat group",
     home: "Agent Capsule home",
     navigation: "Main navigation",
-    docs: "Docs",
     install: "Install",
     title: ["Agent Capsule", "Switch agents, keep context."],
     description: "Carry your conversation, tool history, and uncommitted changes to your next agent.",
@@ -52,7 +51,7 @@ export default function LandingPage({ locale }: { locale: keyof typeof content }
 
           <div className={styles.navLinks}>
             <a href="#install">{copy.install}</a>
-            <a href={`${repositoryUrl}/tree/main/docs`}>{copy.docs}</a>
+            <DocumentationLinks locale={locale} />
           </div>
 
           <div className={styles.navActions}>
